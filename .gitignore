@@ -1,0 +1,4 @@
+VIET_CONSTRUCT_HRM/backend/.env
+.venv/
+__pycache__/
+instance/
