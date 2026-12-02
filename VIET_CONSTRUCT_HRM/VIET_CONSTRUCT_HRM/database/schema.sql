@@ -1,0 +1,3 @@
+-- Schema được tạo tự động bởi Flask-SQLAlchemy khi chạy lệnh flask --app app init-db.
+-- File này ghi chú các bảng nghiệp vụ chính:
+-- users, department, project, employee, attendance, leave_request.

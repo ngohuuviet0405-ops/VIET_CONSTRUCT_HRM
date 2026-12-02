@@ -1,0 +1,6 @@
+Sau khi deploy lần đầu, mở Shell của Render và chạy:
+flask --app app init-db
+flask --app app create-admin
+
+Lưu ý: nếu chạy lệnh tạo admin nhiều lần, ứng dụng sẽ báo tài khoản đã tồn tại.
+Không đưa mật khẩu hoặc DATABASE_URL vào GitHub.

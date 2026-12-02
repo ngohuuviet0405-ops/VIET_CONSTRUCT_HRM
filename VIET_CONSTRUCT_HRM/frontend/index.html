@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VIET CONSTRUCT HRM | Quản lý nhân sự</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">VC</div><div><b>VIET CONSTRUCT</b><small>HUMAN RESOURCE</small></div></div>
+    <div class="side-label">TỔNG QUAN</div>
+    <button class="nav-link active" data-page="dashboard"><i class="bi bi-grid-1x2-fill"></i> <span>Tổng quan</span></button>
+    <div class="side-label">QUẢN LÝ</div>
+    <button class="nav-link" data-page="employees"><i class="bi bi-people-fill"></i> <span>Nhân viên</span></button>
+    <button class="nav-link" data-page="departments"><i class="bi bi-diagram-3-fill"></i> <span>Bộ phận</span></button>
+    <button class="nav-link" data-page="projects"><i class="bi bi-buildings-fill"></i> <span>Công trường</span></button>
+    <button class="nav-link" data-page="attendance"><i class="bi bi-alarm-fill"></i> <span>Chấm công</span></button>
+    <button class="nav-link" data-page="leaves"><i class="bi bi-calendar2-check-fill"></i> <span>Nghỉ phép</span></button>
+    <button class="nav-link" data-page="reports"><i class="bi bi-file-earmark-bar-graph-fill"></i> <span>Báo cáo</span></button>
+    <div class="sidebar-bottom"><small>PHIÊN BẢN DEMO 1.0</small><button id="logoutBtn" class="btn btn-outline-light btn-sm w-100 mt-2"><i class="bi bi-box-arrow-right"></i> Đăng xuất</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><small class="text-muted">HỆ THỐNG QUẢN TRỊ / <span id="crumb">TỔNG QUAN</span></small><h5 id="pageTitle">Tổng quan</h5></div><div class="user-chip"><div class="avatar" id="userAvatar">AD</div><div><b id="userName">Quản trị viên</b><small id="userRole">Administrator</small></div></div></header>
+    <section id="loginView" class="login-wrap d-none"><div class="login-card"><div class="brand-mark mx-auto mb-3">VC</div><h3>Đăng nhập hệ thống</h3><p class="text-muted">VIET CONSTRUCT HRM</p><form id="loginForm"><label class="form-label">Tên đăng nhập</label><input class="form-control mb-3" name="username" required value="admin"><label class="form-label">Mật khẩu</label><input class="form-control mb-3" name="password" type="password" required placeholder="Nhập mật khẩu"><button class="btn btn-primary w-100">Đăng nhập</button><div id="loginError" class="text-danger small mt-3"></div></form></div></section>
+    <section id="content" class="content">
+      <div id="dashboardPage" class="page">
+        <div class="welcome"><div><span class="eyebrow">BẢNG ĐIỀU KHIỂN</span><h2>Xin chào, chào mừng trở lại!</h2><p>Theo dõi tình hình nhân sự và hoạt động chấm công toàn doanh nghiệp.</p></div><div class="today" id="today"></div></div>
+        <div class="row g-3 mb-4">
+          <div class="col-md-6 col-xl"><div class="stat-card"><i class="bi bi-people-fill stat-icon ic-blue"></i><span>Tổng nhân viên</span><strong id="statEmployees">0</strong><small>Hồ sơ trong hệ thống</small></div></div>
+          <div class="col-md-6 col-xl"><div class="stat-card"><i class="bi bi-person-check-fill stat-icon ic-green"></i><span>Đang làm việc</span><strong id="statActive">0</strong><small>Nhân sự hiện tại</small></div></div>
+          <div class="col-md-6 col-xl"><div class="stat-card"><i class="bi bi-buildings-fill stat-icon ic-orange"></i><span>Công trường</span><strong id="statProjects">0</strong><small>Dự án được quản lý</small></div></div>
+          <div class="col-md-6 col-xl"><div class="stat-card"><i class="bi bi-alarm-fill stat-icon ic-purple"></i><span>Lượt chấm công hôm nay</span><strong id="statAttendance">0</strong><small>Bản ghi trong ngày</small></div></div>
+          <div class="col-md-6 col-xl"><div class="stat-card"><i class="bi bi-hourglass-split stat-icon ic-red"></i><span>Đơn nghỉ chờ duyệt</span><strong id="statLeaves">0</strong><small>Cần quản lý kiểm tra</small></div></div>
+        </div>
+        <div class="panel"><div class="panel-head"><div><h5>Truy cập nhanh</h5><p>Chọn nghiệp vụ bạn muốn thực hiện</p></div></div><div class="quick-grid"><button data-page="employees"><i class="bi bi-person-plus-fill"></i> <b>Thêm nhân viên</b><small>Tạo hồ sơ nhân sự mới</small></button><button data-page="attendance"><i class="bi bi-alarm-fill"></i> <b>Quản lý chấm công</b><small>Ghi nhận giờ vào và giờ ra</small></button><button data-page="projects"><i class="bi bi-buildings-fill"></i> <b>Công trường</b><small>Quản lý địa điểm thi công</small></button><button data-page="reports"><i class="bi bi-file-earmark-excel-fill"></i> <b>Xuất báo cáo</b><small>Tải bảng công Excel</small></button></div></div>
+      </div>
+      <div id="employeesPage" class="page d-none"><div class="panel"><div class="panel-head"><div><h5>Danh sách nhân viên</h5><p>Quản lý hồ sơ nhân sự của doanh nghiệp</p></div><button class="btn btn-primary" id="addEmployee"><i class="bi bi-plus-lg"></i> Thêm nhân viên</button></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Mã NV</th><th>Họ và tên</th><th>Điện thoại</th><th>Chức vụ</th><th>Bộ phận</th><th>Công trường</th><th>Trạng thái</th><th></th></tr></thead><tbody id="employeeRows"></tbody></table></div></div></div>
+      <div id="departmentsPage" class="page d-none"><div class="panel"><div class="panel-head"><div><h5>Bộ phận</h5><p>Danh sách phòng ban và tổ đội</p></div><button class="btn btn-primary" id="addDepartment"><i class="bi bi-plus-lg"></i> Thêm bộ phận</button></div><div id="departmentRows" class="simple-list"></div></div></div>
+      <div id="projectsPage" class="page d-none"><div class="panel"><div class="panel-head"><div><h5>Công trường / Dự án</h5><p>Quản lý địa điểm làm việc</p></div><button class="btn btn-primary" id="addProject"><i class="bi bi-plus-lg"></i> Thêm công trường</button></div><div id="projectRows" class="simple-list"></div></div></div>
+      <div id="attendancePage" class="page d-none">
+        <div class="row g-3 mb-3">
+          <div class="col-lg-7">
+            <div class="panel clock-panel h-100">
+              <div class="clock-top">
+                <div>
+                  <span class="eyebrow">GIỜ VIỆT NAM (GMT+7)</span>
+                  <div class="clock-time" id="vnClock">--:--:--</div>
+                  <div class="clock-date" id="vnDate"></div>
+                </div>
+                <div class="clock-icon"><i class="bi bi-clock-history"></i></div>
+              </div>
+              <label class="form-label" for="attendanceEmployee">Chọn nhân viên</label>
+              <select id="attendanceEmployee" class="form-select form-select-lg"><option value="">Đang tải danh sách...</option></select>
+              <div class="emp-card">
+                <span class="mini-av lg" id="empAvatar">?</span>
+                <div><b id="empName">Chưa chọn nhân viên</b><small id="empMeta">—</small></div>
+                <span id="empState" class="pill in">Chưa chọn</span>
+              </div>
+              <div class="steps">
+                <div class="step" id="stepIn"><i class="bi bi-box-arrow-in-right"></i><div><small>Giờ vào</small><b id="timeIn">--:--</b></div></div>
+                <div class="step-line"></div>
+                <div class="step" id="stepOut"><i class="bi bi-box-arrow-right"></i><div><small>Giờ ra</small><b id="timeOut">--:--</b></div></div>
+              </div>
+              <div class="row g-2">
+                <div class="col-6"><button class="btn btn-success btn-lg w-100" id="checkInBtn" type="button"><i class="bi bi-box-arrow-in-right"></i> Check-in</button></div>
+                <div class="col-6"><button class="btn btn-primary btn-lg w-100" id="checkOutBtn" type="button"><i class="bi bi-box-arrow-right"></i> Check-out</button></div>
+              </div>
+              <small id="attendanceActionHint" class="text-muted d-block mt-3">Chọn nhân viên để xem trạng thái chấm công hôm nay.</small>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="panel h-100">
+              <h5>Tóm tắt hôm nay</h5>
+              <p class="text-muted small mb-0">Cập nhật theo dữ liệu chấm công trong ngày</p>
+              <div class="sum-item"><i class="bi bi-person-check-fill ic-blue"></i><div><strong id="sumPresent">0</strong><span>Đã vào ca</span></div></div>
+              <div class="sum-item"><i class="bi bi-hammer ic-orange"></i><div><strong id="sumWorking">0</strong><span>Đang làm việc</span></div></div>
+              <div class="sum-item"><i class="bi bi-check-circle-fill ic-green"></i><div><strong id="sumDone">0</strong><span>Đã Check-out</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div><h5>Bảng chấm công</h5><p>Theo dõi giờ vào, giờ ra và tổng giờ làm</p></div>
+            <div class="d-flex gap-2 flex-wrap">
+              <div class="search-box"><i class="bi bi-search"></i><input id="attSearch" class="form-control" placeholder="Tìm tên hoặc mã nhân viên..."></div>
+              <button class="btn btn-light" id="addAttendance"><i class="bi bi-plus-lg"></i> Nhập thủ công</button>
+            </div>
+          </div>
+          <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Nhân viên</th><th>Ngày</th><th>Giờ vào</th><th>Giờ ra</th><th>Tổng giờ</th><th>Trạng thái</th></tr></thead><tbody id="attendanceRows"></tbody></table></div>
+        </div>
+      </div>
+      <div id="leavesPage" class="page d-none"><div class="panel"><div class="panel-head"><div><h5>Quản lý nghỉ phép</h5><p>Theo dõi và duyệt đề nghị nghỉ</p></div><button class="btn btn-primary" id="addLeave"><i class="bi bi-plus-lg"></i> Tạo đơn nghỉ</button></div><div class="table-responsive"><table class="table"><thead><tr><th>Nhân viên</th><th>Từ ngày</th><th>Đến ngày</th><th>Lý do</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="leaveRows"></tbody></table></div></div></div>
+      <div id="reportsPage" class="page d-none"><div class="panel"><h5>Báo cáo chấm công</h5><p class="text-muted">Chọn tháng để xuất dữ liệu chấm công ra Excel.</p><div class="d-flex gap-2"><input id="reportMonth" type="month" class="form-control" style="max-width:220px"><button class="btn btn-primary" id="exportExcel"><i class="bi bi-download"></i> Tải báo cáo Excel</button></div></div></div>
+    </section>
+  </main>
+</div>
+<div class="modal fade" id="dataModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><form id="dataForm"><div class="modal-header"><h5 class="modal-title" id="modalTitle">Thông tin</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="modalFields"></div><div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button><button class="btn btn-primary">Lưu thông tin</button></div></form></div></div></div>
+<div id="toast" class="toast-message"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="config.js"></script><script src="js/app.js"></script>
+</body></html>
